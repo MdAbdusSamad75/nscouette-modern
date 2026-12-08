@@ -1,0 +1,21 @@
+# gcc + OpenMPI + OpenBLAS + FFTW on Ubuntu 24.04 (WSL2)
+MPIFC = mpif90
+FFLAGS = -fopenmp -cpp -O3 -mtune=native -fallow-argument-mismatch
+DEBUGFLAGS = -g -Wall -fcheck=all -finit-real=snan -ffpe-trap=invalid,zero,overflow --coverage
+
+CC = gcc
+CFLAGS = -fopenmp
+
+RPATH=-Wl,-rpath
+PPPRE=-Wp,
+PPSEP=,
+
+LIBLA = -lopenblas
+LIBFFT = -lfftw3 -lfftw3_omp -lm
+INCFFT = /usr/include
+
+HDF5_HOME = /usr/lib/x86_64-linux-gnu/hdf5/openmpi
+ifneq ($(HDF5IO),no)
+        LIBHDF5 = -L$(HDF5_HOME)/lib -lhdf5_fortran -lhdf5 -lz
+        INCLUDES = -I$(HDF5_HOME)/include
+endif

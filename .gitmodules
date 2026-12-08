@@ -1,0 +1,3 @@
+[submodule "reference/nscouette"]
+	path = reference/nscouette
+	url = https://gitlab.mpcdf.mpg.de/mjr/nscouette.git
